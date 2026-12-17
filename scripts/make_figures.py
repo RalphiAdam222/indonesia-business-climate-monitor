@@ -45,11 +45,27 @@ for i, (v, lab, c) in enumerate(kpis):
     for s in ax.spines.values(): s.set_visible(True); s.set_color(c)
 ax = fig.add_subplot(gs[1, :2]); pillar_bar(ax); ax.set_title("Skor per pilar")
 ax = fig.add_subplot(gs[1, 2:])
-labels = ["PDB\nTW III", "PMI\nNov", "Inflasi\nNov", "IKK\nNov", "BI-Rate\nDes", "Kredit\nNov"]
-vals = [5.47, 54.8, 3.01, 119.7, 6.25, 13.79]
-ax.bar(labels, vals, color=[TEAL, TEAL, AMBER, NAVY, CORAL, TEAL])
-for i, v in enumerate(vals): ax.text(i, v + max(vals)*0.02, f"{v:g}", ha="center", fontweight="bold", fontsize=9)
-ax.set_title("Indikator utama terbaru"); clean(ax)
+# KPI tiles (not a shared-axis bar chart: the six indicators have different
+# units, so plotting them on one axis would be misleading).
+from matplotlib.patches import FancyBboxPatch
+tiles = [("5,47%", "PDB (yoy)\nTW III 2026", TEAL),
+         ("54,8", "PMI Manufaktur\nNov 2026", TEAL),
+         ("3,01%", "Inflasi (yoy)\nNov 2026", AMBER),
+         ("119,7", "IKK\nNov 2026", NAVY),
+         ("6,25%", "BI-Rate\n16 Des 2026", CORAL),
+         ("13,79%", "Kredit (yoy)\nNov 2026", TEAL)]
+ax.set_xlim(0, 3); ax.set_ylim(0, 2); ax.axis("off")
+ax.set_title("Indikator utama terbaru", pad=12)
+for i, (value, label, colour) in enumerate(tiles):
+    col, row = i % 3, 1 - i // 3  # top row first
+    x0, y0 = col + 0.04, row + 0.06
+    ax.add_patch(FancyBboxPatch((x0, y0), 0.92, 0.88,
+                                boxstyle="round,pad=0.02,rounding_size=0.06",
+                                facecolor="white", edgecolor=colour, linewidth=1.8))
+    ax.text(x0 + 0.46, y0 + 0.58, value, ha="center", va="center",
+            fontsize=17, fontweight="bold", color=colour)
+    ax.text(x0 + 0.46, y0 + 0.24, label, ha="center", va="center",
+            fontsize=9.5, color=GREY)
 ax = fig.add_subplot(gs[2, :2])
 phk = pd.read_csv(MANUAL / "phk_provinces.csv").head(6).iloc[::-1]
 ax.barh(phk["province"], phk["workers"], color=CORAL)

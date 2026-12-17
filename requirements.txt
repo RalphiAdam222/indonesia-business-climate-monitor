@@ -5,3 +5,4 @@ openpyxl
 nbformat
 nbclient
 pytest
+Pillow

@@ -1,6 +1,6 @@
 # Indonesia Business Climate Monitor — Oktober 2024 s.d. Desember 2026
 
-![Python](https://img.shields.io/badge/Python-3.12-blue) ![SQL](https://img.shields.io/badge/SQL-DuckDB-yellow) ![Excel](https://img.shields.io/badge/Excel-dashboard-green) ![Tests](https://img.shields.io/badge/pytest-7%20passed-brightgreen)
+![Python](https://img.shields.io/badge/Python-3.12-blue) ![pandas](https://img.shields.io/badge/pandas-data%20analysis-150458) ![SQL](https://img.shields.io/badge/SQL-DuckDB-yellow) ![Jupyter](https://img.shields.io/badge/Jupyter-notebooks-orange) ![Excel](https://img.shields.io/badge/Excel-dashboard-green) ![Tests](https://img.shields.io/badge/pytest-7%20passed-brightgreen)
 
 Monitor iklim bisnis Indonesia sejak pelantikan Presiden Prabowo Subianto (20 Oktober 2024) hingga 17 Desember 2026, dibangun dari 20 indikator resmi BPS, Bank Indonesia, BKPM, Kementerian Keuangan, dan Kemnaker. Analisis netral berbasis data: fakta, interpretasi, dan skenario dipisahkan; tidak ada klaim kausalitas politik.
 
@@ -77,13 +77,27 @@ Skor indikator = arah × (terbaru − baseline) / skala, dibatasi [−2, 2]. Pil
 ![Fiskal](outputs/figures/06_fiskal.png)
 ![PHK & perdagangan](outputs/figures/07_phk_perdagangan.png)
 
-## Keterampilan yang ditunjukkan
+## Keahlian yang ditunjukkan
 
-Pengumpulan & transkripsi data resmi multi-lembaga, pemodelan indikator (DuckDB + 7 query SQL terekonsiliasi ke pandas), indeks komposit transparan dengan uji sensitivitas, visualisasi Bahasa Indonesia, dashboard Excel 7 sheet dengan formula hidup, notebook tereksekusi, dan pengujian pytest.
+- **Python & pandas** — pipeline reproduksibel dari transkripsi rilis resmi sampai figur dan dashboard.
+- **DuckDB SQL** — pemodelan 20 indikator dalam database analitis; 7 query SQL (scorecard, indeks pilar, investasi sektor/provinsi, PHK provinsi, fiskal, perdagangan) terekonsiliasi ke pandas.
+- **Konstruksi indeks komposit** — skor pilar transparan terhadap baseline Oktober 2024, dengan bobot terpublikasi dan uji sensitivitas bobot sama.
+- **Statistik resmi multi-lembaga** — BPS, Bank Indonesia, BKPM, Kementerian Keuangan, dan Kemnaker; periode, satuan, dan catatan revisi dinyatakan per indikator.
+- **Dashboard Excel** — 7 sheet dengan formula hidup, chart native, dan conditional formatting.
+- **Visualisasi & komunikasi bisnis** — hero dashboard dan 7 figur Bahasa Indonesia 300 dpi, notebook tereksekusi, executive summary, dan pengujian pytest.
 
 ## Deliverables
 
-`scripts/` pipeline reproduksibel · `src/` modul indeks & plotting · `sql/` 7 query · `notebooks/` 3 notebook tereksekusi 0 error · `outputs/figures/` hero + 7 figur 300 dpi · `outputs/indonesia_business_climate_dashboard.xlsx` · `outputs/executive_summary.md` · `docs/` metodologi, kamus data, sumber.
+| Deliverable | Isi |
+|---|---|
+| `scripts/` | Pipeline reproduksibel: ekstraksi sumber, pembangunan dataset, figur, dashboard Excel, notebook, social preview |
+| `src/` | Modul indeks komposit dan gaya visual bersama |
+| `sql/` + `outputs/sql/` | 7 query DuckDB dan outputnya, terekonsiliasi ke pandas |
+| `notebooks/` | 3 notebook tereksekusi, 0 error (sumber & kualitas data; scorecard & indeks; sektor, wilayah, konsumen & skenario) |
+| `outputs/figures/` | Hero dashboard + 7 figur 300 dpi |
+| `outputs/indonesia_business_climate_dashboard.xlsx` | Dashboard Excel 7 sheet |
+| `outputs/executive_summary.md` | Ringkasan eksekutif Bahasa Indonesia |
+| `docs/` | [Metodologi](docs/methodology.md), [kamus data](docs/data_dictionary.md), [sumber per indikator](docs/sources.md), [social preview](docs/social-preview.png) |
 
 ## Reproduksi
 
@@ -94,8 +108,13 @@ python scripts/build_dataset.py
 python scripts/make_figures.py
 python scripts/build_dashboard.py
 python scripts/build_notebooks.py
+python scripts/make_social_preview.py
 pytest -q
 ```
+
+## Metodologi
+
+Definisi skor indikator, skala, bobot pilar, aturan data hilang, dan uji sensitivitas dijelaskan di [docs/methodology.md](docs/methodology.md). Kamus data ada di [docs/data_dictionary.md](docs/data_dictionary.md).
 
 ## Keterbatasan
 
