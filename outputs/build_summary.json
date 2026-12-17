@@ -1,0 +1,37 @@
+{
+  "composite_index": 101.16633333333334,
+  "pillar_points": 0.2332666666666669,
+  "equal_weight_index": 101.0431,
+  "pillars": [
+    {
+      "pillar": "Fiskal & kebijakan",
+      "pillar_score": 0.2766666666666666,
+      "n_indicators": 2
+    },
+    {
+      "pillar": "Investasi & industri",
+      "pillar_score": 0.658333333333333,
+      "n_indicators": 2
+    },
+    {
+      "pillar": "Konsumen & pasar kerja",
+      "pillar_score": -0.06706666666666565,
+      "n_indicators": 6
+    },
+    {
+      "pillar": "Pembiayaan & eksternal",
+      "pillar_score": -0.9381666666666664,
+      "n_indicators": 5
+    },
+    {
+      "pillar": "Pertumbuhan & permintaan",
+      "pillar_score": 1.1133333333333333,
+      "n_indicators": 3
+    }
+  ],
+  "sql_vs_pandas_max_pillar_diff": 0.0,
+  "phk_top5_share_sql": 59.40644298956696,
+  "phk_top5_share_pandas": 59.40644298956697,
+  "n_indicators": 20,
+  "n_scored": 18
+}
